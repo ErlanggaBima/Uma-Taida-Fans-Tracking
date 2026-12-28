@@ -196,7 +196,10 @@ interface RawUmaMember {
   fans?: number;
   fan_count?: number;
   total_fans?: number;
+  today_gain?: number;
+  daily_gain?: number;
   monthly_gain?: number;
+  isActive?: boolean;
   monthly_gains?: number[];
   monthlyGains?: number[] | { month3?: number; month2?: number; month1?: number };
   history?: Array<{ gain?: number; fans?: number; month?: string }>;
@@ -248,6 +251,10 @@ function mapRawMembers(rawMembers: RawUmaMember[], now: string): ClubMember[] {
             : typeof m.fan_count === "number"
             ? m.fan_count
             : m.fans,
+        todayGain: typeof m.today_gain === "number" ? m.today_gain : undefined,
+        dailyGain: typeof m.daily_gain === "number" ? m.daily_gain : undefined,
+        monthlyGainExact: typeof m.monthly_gain === "number" ? m.monthly_gain : undefined,
+        isActive: typeof m.isActive === "boolean" ? m.isActive : undefined,
         monthlyGains: { month3, month2, month1 },
         updatedAt: now,
       };
@@ -262,7 +269,7 @@ interface UmaV4Member {
   trainer_name?: string | null;
   year?: number;
   month?: number;
-  daily_fans?: number[];
+  daily_fans?: number[] | string;
   next_month_start?: number | null;
 }
 
@@ -275,8 +282,17 @@ interface UmaV4CircleResponse {
 }
 
 function computeMonthlyGainFromDaily(member: UmaV4Member): number | null {
-  const daily = member.daily_fans;
-  if (!Array.isArray(daily) || daily.length === 0) return null;
+  const raw = member.daily_fans;
+  const daily = Array.isArray(raw)
+    ? raw
+    : typeof raw === "string"
+    ? raw
+        .trim()
+        .split(/\s+/)
+        .map((s) => Number(s))
+        .filter((n) => Number.isFinite(n))
+    : [];
+  if (daily.length === 0) return null;
   const nonZero = daily.filter((v) => typeof v === "number" && v > 0);
   if (nonZero.length === 0) return null;
   const start = nonZero[0];
@@ -444,6 +460,11 @@ export async function importClubData(
     let members: ClubMember[] = [];
     let resolvedName = circleName?.trim() || current.circleName;
     let resolvedCircleId = circleId?.trim() || current.circleId;
+    let resolvedComment = current.comment;
+    let resolvedLeader = current.leaderName;
+    let resolvedRank = current.monthlyRank;
+    let resolvedMonthlyPoint = current.monthlyPoint;
+    let resolvedLivePoints = current.livePoints;
 
     if (format === "json") {
       const parsed = JSON.parse(rawText);
@@ -456,6 +477,11 @@ export async function importClubData(
         if (parsed.circle?.circle_id) {
           resolvedCircleId = String(parsed.circle.circle_id);
         }
+        if (parsed.circle?.comment) resolvedComment = String(parsed.circle.comment);
+        if (parsed.circle?.leader_name) resolvedLeader = String(parsed.circle.leader_name);
+        if (typeof parsed.circle?.monthly_rank === "number") resolvedRank = parsed.circle.monthly_rank;
+        if (typeof parsed.circle?.monthly_point === "number") resolvedMonthlyPoint = parsed.circle.monthly_point;
+        if (typeof parsed.circle?.live_points === "number") resolvedLivePoints = parsed.circle.live_points;
         members = mapRawMembers(parsed.members, now);
       }
     } else {
@@ -494,6 +520,11 @@ export async function importClubData(
       ...current,
       circleId: resolvedCircleId,
       circleName: resolvedName,
+      comment: resolvedComment,
+      leaderName: resolvedLeader,
+      monthlyRank: resolvedRank,
+      monthlyPoint: resolvedMonthlyPoint,
+      livePoints: resolvedLivePoints,
       source: "imported",
       lastSyncedAt: now,
       members,

@@ -1,9 +1,14 @@
 {
   "circleId": "528158136",
   "circleName": "Uma Taida",
+  "comment": "WE ARE EVERLAST FAMILY｜discord.gg/everlastingcommunity",
+  "leaderName": "Moby",
+  "monthlyRank": 379,
+  "monthlyPoint": 4444245354,
+  "livePoints": 4572399671,
   "targetFans": 90,
   "source": "imported",
-  "lastSyncedAt": "2026-12-26T14:01:00Z",
+  "lastSyncedAt": "2026-12-27T13:01:16Z",
   "monthLabels": {
     "month3": "Okt",
     "month2": "Nov",
@@ -14,265 +19,397 @@
       "id": "688201390674",
       "ign": "ZZR｜Alexander",
       "trainerId": "688201390674",
-      "totalFans": 1435312233,
-      "monthlyGains": { "month3": 194.7, "month2": 289.1, "month1": 408.6 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 1438337768,
+      "todayGain": 3025535,
+      "dailyGain": 3918867,
+      "monthlyGainExact": 411594869,
+      "isActive": true,
+      "monthlyGains": { "month3": 194.7, "month2": 289.1, "month1": 411.6 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "864220878461",
       "ign": "Kiela",
       "trainerId": "864220878461",
-      "totalFans": 1511287725,
-      "monthlyGains": { "month3": 322.9, "month2": 289.0, "month1": 376.8 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 1521254179,
+      "todayGain": 9966454,
+      "dailyGain": 9776011,
+      "monthlyGainExact": 386787996,
+      "isActive": true,
+      "monthlyGains": { "month3": 322.9, "month2": 289.0, "month1": 386.8 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "944898719262",
       "ign": "Mejiro 39",
       "trainerId": "944898719262",
-      "totalFans": 1742898104,
-      "monthlyGains": { "month3": null, "month2": null, "month1": 317.3 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 1755657737,
+      "todayGain": 12099076,
+      "dailyGain": 7765980,
+      "monthlyGainExact": 330014150,
+      "isActive": true,
+      "monthlyGains": { "month3": null, "month2": null, "month1": 330.0 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "869963260755",
       "ign": "Rein Hisamura",
       "trainerId": "869963260755",
-      "totalFans": 1189905871,
-      "monthlyGains": { "month3": 179.1, "month2": 370.7, "month1": 292.2 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 1198621117,
+      "todayGain": 8715246,
+      "dailyGain": 8550680,
+      "monthlyGainExact": 300912566,
+      "isActive": true,
+      "monthlyGains": { "month3": 179.1, "month2": 370.7, "month1": 300.9 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "765229439977",
       "ign": "Stamina Siphon",
       "trainerId": "765229439977",
-      "totalFans": 2307922033,
-      "monthlyGains": { "month3": 429.9, "month2": 437.0, "month1": 284.1 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 2316911267,
+      "todayGain": 7743763,
+      "dailyGain": 10702532,
+      "monthlyGainExact": 293058726,
+      "isActive": true,
+      "monthlyGains": { "month3": 429.9, "month2": 437.0, "month1": 293.1 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "828509604017",
       "ign": "Gastia",
       "trainerId": "828509604017",
-      "totalFans": 1643473886,
-      "monthlyGains": { "month3": 408.3, "month2": 295.9, "month1": 246.7 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 1652486157,
+      "todayGain": 8407538,
+      "dailyGain": 8820318,
+      "monthlyGainExact": 255754498,
+      "isActive": true,
+      "monthlyGains": { "month3": 408.3, "month2": 295.9, "month1": 255.8 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "316506430189",
       "ign": "Age",
       "trainerId": "316506430189",
-      "totalFans": 1233069780,
-      "monthlyGains": { "month3": 93.8, "month2": 103.0, "month1": 231.4 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 1238428773,
+      "todayGain": 5358993,
+      "dailyGain": 8977699,
+      "monthlyGainExact": 236721390,
+      "isActive": true,
+      "monthlyGains": { "month3": 93.8, "month2": 103.0, "month1": 236.7 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "584120009802",
       "ign": "Valen",
       "trainerId": "584120009802",
-      "totalFans": 1674837708,
-      "monthlyGains": { "month3": 122.9, "month2": 361.3, "month1": 177.1 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 1675942942,
+      "todayGain": 1105234,
+      "dailyGain": 1204221,
+      "monthlyGainExact": 178166666,
+      "isActive": true,
+      "monthlyGains": { "month3": 122.9, "month2": 361.3, "month1": 178.2 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "667999585578",
       "ign": "Final Push［TDA］",
       "trainerId": "667999585578",
-      "totalFans": 514251539,
-      "monthlyGains": { "month3": 102.8, "month2": 144.5, "month1": 155.6 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 522589385,
+      "todayGain": 7143819,
+      "dailyGain": 9543228,
+      "monthlyGainExact": 163962282,
+      "isActive": true,
+      "monthlyGains": { "month3": 102.8, "month2": 144.5, "month1": 164.0 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "945251069922",
       "ign": "Seira ／／／／ Chan",
       "trainerId": "945251069922",
-      "totalFans": 1548331155,
-      "monthlyGains": { "month3": 185.4, "month2": 163.0, "month1": 143.2 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 1552482556,
+      "todayGain": 4151401,
+      "dailyGain": 3229284,
+      "monthlyGainExact": 147303872,
+      "isActive": true,
+      "monthlyGains": { "month3": 185.4, "month2": 163.0, "month1": 147.3 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "484758526103",
       "ign": "Arucchi",
       "trainerId": "484758526103",
-      "totalFans": 1113129991,
-      "monthlyGains": { "month3": 0, "month2": 120.4, "month1": 138.1 },
-      "updatedAt": "2026-12-26T14:01:00Z"
-    },
-    {
-      "id": "593810465820",
-      "ign": "Sunday",
-      "trainerId": "593810465820",
-      "totalFans": 985994867,
-      "monthlyGains": { "month3": 84.6, "month2": 145.9, "month1": 115.5 },
-      "updatedAt": "2026-12-26T14:01:00Z"
-    },
-    {
-      "id": "614339386407",
-      "ign": "Takadanama",
-      "trainerId": "614339386407",
-      "totalFans": 1207945494,
-      "monthlyGains": { "month3": null, "month2": 105.9, "month1": 113.8 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 1117414930,
+      "todayGain": 4284939,
+      "dailyGain": 5151197,
+      "monthlyGainExact": 142345797,
+      "isActive": true,
+      "monthlyGains": { "month3": 0, "month2": 120.4, "month1": 142.3 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "319432451238",
       "ign": "Earth",
       "trainerId": "319432451238",
-      "totalFans": 864064262,
-      "monthlyGains": { "month3": 147.8, "month2": 139.8, "month1": 111.4 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 873724807,
+      "todayGain": 9055025,
+      "dailyGain": 7305233,
+      "monthlyGainExact": 121014483,
+      "isActive": true,
+      "monthlyGains": { "month3": 147.8, "month2": 139.8, "month1": 121.0 },
+      "updatedAt": "2026-12-27T13:01:16Z"
+    },
+    {
+      "id": "614339386407",
+      "ign": "Takadanama",
+      "trainerId": "614339386407",
+      "totalFans": 1211435382,
+      "todayGain": 2897398,
+      "dailyGain": 4111092,
+      "monthlyGainExact": 117315050,
+      "isActive": true,
+      "monthlyGains": { "month3": null, "month2": 105.9, "month1": 117.3 },
+      "updatedAt": "2026-12-27T13:01:16Z"
+    },
+    {
+      "id": "593810465820",
+      "ign": "Sunday",
+      "trainerId": "593810465820",
+      "totalFans": 986812705,
+      "todayGain": 817838,
+      "dailyGain": 3300087,
+      "monthlyGainExact": 116348730,
+      "isActive": true,
+      "monthlyGains": { "month3": 84.6, "month2": 145.9, "month1": 116.3 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "883712933615",
       "ign": "Moby",
       "trainerId": "883712933615",
-      "totalFans": 746662619,
-      "monthlyGains": { "month3": 96.6, "month2": 128.0, "month1": 110.7 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 750226697,
+      "todayGain": 3564078,
+      "dailyGain": 5485198,
+      "monthlyGainExact": 114242145,
+      "isActive": true,
+      "monthlyGains": { "month3": 96.6, "month2": 128.0, "month1": 114.2 },
+      "updatedAt": "2026-12-27T13:01:16Z"
+    },
+    {
+      "id": "834864552270",
+      "ign": "Yamato Nadeshko",
+      "trainerId": "834864552270",
+      "totalFans": 662541199,
+      "todayGain": 2675960,
+      "dailyGain": 4388749,
+      "monthlyGainExact": 98307966,
+      "isActive": true,
+      "monthlyGains": { "month3": 356.9, "month2": 0, "month1": 98.3 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "901566216826",
       "ign": "一匹狼",
       "trainerId": "901566216826",
       "totalFans": 538105893,
+      "todayGain": 0,
+      "dailyGain": 0,
+      "monthlyGainExact": 95764025,
+      "isActive": true,
       "monthlyGains": { "month3": 79.2, "month2": 116.9, "month1": 95.8 },
-      "updatedAt": "2026-12-26T14:01:00Z"
-    },
-    {
-      "id": "834864552270",
-      "ign": "Yamato Nadeshko",
-      "trainerId": "834864552270",
-      "totalFans": 659865239,
-      "monthlyGains": { "month3": 356.9, "month2": 0, "month1": 95.6 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "131518490538",
       "ign": "CyberseWolf",
       "trainerId": "131518490538",
-      "totalFans": 747244375,
-      "monthlyGains": { "month3": 84.5, "month2": 84.7, "month1": 94.4 },
-      "updatedAt": "2026-12-26T14:01:00Z"
-    },
-    {
-      "id": "227882747064",
-      "ign": "Raye",
-      "trainerId": "227882747064",
-      "totalFans": 1109264451,
-      "monthlyGains": { "month3": null, "month2": 102.9, "month1": 87.2 },
-      "updatedAt": "2026-12-26T14:01:00Z"
-    },
-    {
-      "id": "581224088777",
-      "ign": "Gian．Bond",
-      "trainerId": "581224088777",
-      "totalFans": 584933978,
-      "monthlyGains": { "month3": 78.0, "month2": 89.4, "month1": 86.5 },
-      "updatedAt": "2026-12-26T14:01:00Z"
-    },
-    {
-      "id": "680929675118",
-      "ign": "Omnia Excedo",
-      "trainerId": "680929675118",
-      "totalFans": 1435420704,
-      "monthlyGains": { "month3": 0, "month2": null, "month1": 86.4 },
-      "updatedAt": "2026-12-26T14:01:00Z"
-    },
-    {
-      "id": "467956648337",
-      "ign": "Mercury",
-      "trainerId": "467956648337",
-      "totalFans": 708253221,
-      "monthlyGains": { "month3": null, "month2": 93.0, "month1": 86.0 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 747536865,
+      "todayGain": 292490,
+      "dailyGain": 270188,
+      "monthlyGainExact": 94732753,
+      "isActive": true,
+      "monthlyGains": { "month3": 84.5, "month2": 84.7, "month1": 94.7 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "722724242374",
       "ign": "［TDA］Kazunari",
       "trainerId": "722724242374",
-      "totalFans": 701679458,
-      "monthlyGains": { "month3": 110.4, "month2": 98.6, "month1": 84.3 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 711190662,
+      "todayGain": 8411215,
+      "dailyGain": 3293481,
+      "monthlyGainExact": 93830106,
+      "isActive": true,
+      "monthlyGains": { "month3": 110.4, "month2": 98.6, "month1": 93.8 },
+      "updatedAt": "2026-12-27T13:01:16Z"
+    },
+    {
+      "id": "581224088777",
+      "ign": "Gian．Bond",
+      "trainerId": "581224088777",
+      "totalFans": 590201268,
+      "todayGain": 5267290,
+      "dailyGain": 5251365,
+      "monthlyGainExact": 91779875,
+      "isActive": true,
+      "monthlyGains": { "month3": 78.0, "month2": 89.4, "month1": 91.8 },
+      "updatedAt": "2026-12-27T13:01:16Z"
+    },
+    {
+      "id": "227882747064",
+      "ign": "Raye",
+      "trainerId": "227882747064",
+      "totalFans": 1112873438,
+      "todayGain": 3608987,
+      "dailyGain": 3330771,
+      "monthlyGainExact": 90820797,
+      "isActive": true,
+      "monthlyGains": { "month3": null, "month2": 102.9, "month1": 90.8 },
+      "updatedAt": "2026-12-27T13:01:16Z"
+    },
+    {
+      "id": "467956648337",
+      "ign": "Mercury",
+      "trainerId": "467956648337",
+      "totalFans": 710499446,
+      "todayGain": 2246225,
+      "dailyGain": 2176020,
+      "monthlyGainExact": 88212074,
+      "isActive": true,
+      "monthlyGains": { "month3": null, "month2": 93.0, "month1": 88.2 },
+      "updatedAt": "2026-12-27T13:01:16Z"
+    },
+    {
+      "id": "680929675118",
+      "ign": "Omnia Excedo",
+      "trainerId": "680929675118",
+      "totalFans": 1436439534,
+      "todayGain": 1018830,
+      "dailyGain": 2084173,
+      "monthlyGainExact": 87396831,
+      "isActive": true,
+      "monthlyGains": { "month3": 0, "month2": null, "month1": 87.4 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "788042155200",
       "ign": "Kanata",
       "trainerId": "788042155200",
-      "totalFans": 800804110,
-      "monthlyGains": { "month3": 61.8, "month2": 89.3, "month1": 81.1 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 806488455,
+      "todayGain": 4872001,
+      "dailyGain": 3467468,
+      "monthlyGainExact": 86823208,
+      "isActive": true,
+      "monthlyGains": { "month3": 61.8, "month2": 89.3, "month1": 86.8 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "580457811962",
       "ign": "Trancen Cow",
       "trainerId": "580457811962",
-      "totalFans": 1489708584,
-      "monthlyGains": { "month3": 104.2, "month2": 422.2, "month1": 78.8 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 1493134498,
+      "todayGain": 3080192,
+      "dailyGain": 2663808,
+      "monthlyGainExact": 82200342,
+      "isActive": true,
+      "monthlyGains": { "month3": 104.2, "month2": 422.2, "month1": 82.2 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "237631305377",
       "ign": "MLG＿1960",
       "trainerId": "237631305377",
-      "totalFans": 402068929,
-      "monthlyGains": { "month3": 64.6, "month2": 81.7, "month1": 76.8 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 406798805,
+      "todayGain": 3542011,
+      "dailyGain": 4721136,
+      "monthlyGainExact": 81492312,
+      "isActive": true,
+      "monthlyGains": { "month3": 64.6, "month2": 81.7, "month1": 81.5 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "217484292311",
       "ign": "n7z",
       "trainerId": "217484292311",
-      "totalFans": 675210803,
-      "monthlyGains": { "month3": null, "month2": 83.6, "month1": 71.2 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 678513615,
+      "todayGain": 3302812,
+      "dailyGain": 4938931,
+      "monthlyGainExact": 74534266,
+      "isActive": true,
+      "monthlyGains": { "month3": null, "month2": 83.6, "month1": 74.5 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "975167398944",
       "ign": "「ST」｜Vinella’26",
       "trainerId": "975167398944",
-      "totalFans": 612482966,
-      "monthlyGains": { "month3": null, "month2": 100.7, "month1": 70.8 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 613667975,
+      "todayGain": 1185009,
+      "dailyGain": 1191522,
+      "monthlyGainExact": 71973030,
+      "isActive": true,
+      "monthlyGains": { "month3": null, "month2": 100.7, "month1": 72.0 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "942672740696",
       "ign": "SnowSun",
       "trainerId": "942672740696",
       "totalFans": 547294832,
+      "todayGain": 0,
+      "dailyGain": 1052468,
+      "monthlyGainExact": 64749089,
+      "isActive": true,
       "monthlyGains": { "month3": 84.9, "month2": 70.8, "month1": 64.7 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "854583504698",
       "ign": "［TDA］MIKA",
       "trainerId": "854583504698",
-      "totalFans": 680789978,
-      "monthlyGains": { "month3": 73.7, "month2": 160.8, "month1": 53.5 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "totalFans": 681863022,
+      "todayGain": 1073044,
+      "dailyGain": 0,
+      "monthlyGainExact": 54574845,
+      "isActive": true,
+      "monthlyGains": { "month3": 73.7, "month2": 160.8, "month1": 54.6 },
+      "updatedAt": "2026-12-27T13:01:16Z"
     },
     {
       "id": "498832797466",
       "ign": "Go wt Flow［TDA］",
       "trainerId": "498832797466",
       "totalFans": 1173962379,
+      "todayGain": 0,
+      "dailyGain": 0,
+      "monthlyGainExact": 0,
+      "isActive": false,
       "monthlyGains": { "month3": 444.4, "month2": 456.9, "month1": 0 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "updatedAt": "2026-12-01T15:02:20Z"
     },
     {
       "id": "129643640983",
       "ign": "Mad Dash ［TDA］",
       "trainerId": "129643640983",
       "totalFans": 419763896,
+      "todayGain": 0,
+      "dailyGain": 0,
+      "monthlyGainExact": 0,
+      "isActive": false,
       "monthlyGains": { "month3": 82.2, "month2": 295.2, "month1": 0 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "updatedAt": "2026-12-01T15:02:20Z"
     },
     {
       "id": "910507093154",
       "ign": "IamH",
       "trainerId": "910507093154",
       "totalFans": 186000557,
+      "todayGain": 0,
+      "dailyGain": 0,
+      "monthlyGainExact": 0,
+      "isActive": false,
       "monthlyGains": { "month3": 84.5, "month2": 86.3, "month1": 0 },
-      "updatedAt": "2026-12-26T14:01:00Z"
+      "updatedAt": "2026-12-01T15:02:20Z"
     }
   ]
 }

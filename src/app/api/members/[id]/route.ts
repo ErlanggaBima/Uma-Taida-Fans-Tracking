@@ -1,17 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readClubCache } from "@/lib/club-store";
+import { normalizeSearchText, parseClubDataFromFolder } from "@/lib/parseClubData";
+import { PeriodMode } from "@/types/club";
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await context.params;
-    const decoded = decodeURIComponent(id).trim().toLowerCase();
-    const club = await readClubCache();
+    const decoded = normalizeSearchText(decodeURIComponent(id));
+    const periodParam = request.nextUrl.searchParams.get("period");
+    const periodMode: PeriodMode = periodParam === "completed" ? "completed" : "current";
+
+    let club = await parseClubDataFromFolder(periodMode);
+    if (!club) {
+      club = await readClubCache();
+    }
 
     const member = club.members.find(
-      (m) => m.id.toLowerCase() === decoded || m.ign.toLowerCase() === decoded
+      (m) =>
+        m.id.toLowerCase() === decoded ||
+        (m.normalizedIgn ?? normalizeSearchText(m.ign)) === decoded ||
+        (m.trainerId ?? "").toLowerCase() === decoded
     );
 
     if (!member) {

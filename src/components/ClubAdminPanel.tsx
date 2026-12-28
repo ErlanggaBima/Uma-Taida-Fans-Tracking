@@ -17,7 +17,7 @@ interface ClubAdminPanelProps {
   circleId: string;
   circleName: string;
   targetFans: number;
-  source: "uma.moe" | "imported" | "demo";
+  source: "uma.moe" | "imported" | "demo" | "data-json";
   lastSyncedAt: string;
   totalMembers: number;
   bottom10: MemberSummary[];
@@ -32,6 +32,9 @@ interface ClubAdminPanelProps {
   ) => Promise<void>;
   syncing: boolean;
   statusMessage: { type: "ok" | "error" | "info"; text: string } | null;
+  defaultOpen?: boolean;
+  reviewContent?: React.ReactNode;
+  initialSubTab?: "bottom3" | "review" | "import";
 }
 
 export default function ClubAdminPanel({
@@ -48,12 +51,19 @@ export default function ClubAdminPanel({
   onImport,
   syncing,
   statusMessage,
+  defaultOpen = false,
+  reviewContent,
+  initialSubTab = "bottom3",
 }: ClubAdminPanelProps) {
-  const [open, setOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<"bottom3" | "settings" | "import">("bottom3");
+  const [open, setOpen] = useState(defaultOpen);
+  const [activeTab, setActiveTab] = useState<"bottom3" | "review" | "import">(initialSubTab);
   const [inputCircleId, setInputCircleId] = useState(circleId);
   const [inputApiKey, setInputApiKey] = useState("");
   const [inputTarget, setInputTarget] = useState(String(targetFans));
+
+  useEffect(() => {
+    setActiveTab(initialSubTab);
+  }, [initialSubTab]);
 
   useEffect(() => {
     setInputCircleId(circleId);
@@ -87,64 +97,66 @@ export default function ClubAdminPanel({
   };
 
   return (
-    <div className="w-full max-w-[480px] mt-3">
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        className="w-full flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#161616] hover:bg-[#1f1f1f] border border-neutral-800 text-neutral-300 text-xs font-medium transition-colors cursor-pointer"
-      >
-        <span className="flex items-center gap-2">
-          <Settings2 className="w-3.5 h-3.5 text-neutral-400" />
-          <span>Club Panel &amp; Bottom 10 ({totalMembers} anggota)</span>
-          <span className="px-1.5 py-0.5 rounded bg-neutral-800 text-[10px] text-neutral-400 uppercase">
-            {source}
+    <div className="w-full max-w-[660px]">
+      {!defaultOpen && (
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          className="w-full flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-[#160e29]/85 hover:bg-[#1f1338] border border-purple-400/25 text-purple-200 text-xs font-medium transition-colors cursor-pointer"
+        >
+          <span className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <Settings2 className="w-3.5 h-3.5 text-purple-300 shrink-0" />
+            <span className="truncate">Club Panel &amp; Bottom 10 ({totalMembers} anggota)</span>
+            <span className="px-1.5 py-0.5 rounded bg-purple-900/60 text-[10px] text-purple-200 uppercase shrink-0">
+              {source}
+            </span>
           </span>
-        </span>
-        <span className="flex items-center gap-2 text-neutral-500">
-          <span className="hidden sm:inline">Update: {formattedSyncTime}</span>
-          {open ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-        </span>
-      </button>
+          <span className="flex items-center gap-2 text-purple-300/70 shrink-0">
+            <span className="hidden sm:inline">Update: {formattedSyncTime}</span>
+            {open ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          </span>
+        </button>
+      )}
 
       {open && (
-        <div className="mt-2 rounded-2xl bg-[#141414] border border-neutral-800 p-4 text-neutral-200 shadow-xl">
+        <div className="rounded-2xl bg-[#160e29]/90 border border-purple-400/30 backdrop-blur-md p-3.5 sm:p-5 text-neutral-200 shadow-xl">
           {/* Tabs */}
-          <div className="flex gap-1.5 mb-3 bg-[#0c0c0c] p-1 rounded-lg border border-neutral-800/80">
+          <div className="flex gap-1 mb-3 bg-[#0c0c0c] p-1 rounded-lg border border-neutral-800/80">
             <button
               type="button"
               onClick={() => setActiveTab("bottom3")}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+              className={`flex-1 flex items-center justify-center gap-1 py-1.5 px-1.5 sm:px-2 rounded-md text-[11px] sm:text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === "bottom3"
                   ? "bg-neutral-800 text-white"
                   : "text-neutral-400 hover:text-neutral-200"
               }`}
             >
-              <Users className="w-3.5 h-3.5" />
+              <Users className="w-3.5 h-3.5 shrink-0" />
               Bottom 10
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("settings")}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                activeTab === "settings"
-                  ? "bg-neutral-800 text-white"
+              onClick={() => setActiveTab("review")}
+              className={`flex-1 flex items-center justify-center gap-1 py-1.5 px-1.5 sm:px-2 rounded-md text-[11px] sm:text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === "review"
+                  ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white"
                   : "text-neutral-400 hover:text-neutral-200"
               }`}
             >
-              <RefreshCw className="w-3.5 h-3.5" />
-              Sync &amp; Circle
+              <RefreshCw className="w-3.5 h-3.5 shrink-0" />
+              Review Last 3 Month
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("import")}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+              className={`flex-1 flex items-center justify-center gap-1 py-1.5 px-1.5 sm:px-2 rounded-md text-[11px] sm:text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === "import"
                   ? "bg-neutral-800 text-white"
                   : "text-neutral-400 hover:text-neutral-200"
               }`}
             >
-              <Upload className="w-3.5 h-3.5" />
-              Import Fallback
+              <Upload className="w-3.5 h-3.5 shrink-0" />
+              Import
             </button>
           </div>
 
@@ -175,7 +187,7 @@ export default function ClubAdminPanel({
                 </p>
               ) : (
                 <div className="overflow-x-auto rounded-lg border border-neutral-800">
-                  <table className="w-full border-collapse text-[11px] text-left">
+                  <table className="w-full min-w-[380px] border-collapse text-[11px] text-left">
                     <thead>
                       <tr className="bg-[#1c1c1c] text-neutral-400 border-b border-neutral-800">
                         <th className="py-2 px-2 text-center font-semibold">#</th>
@@ -248,65 +260,9 @@ export default function ClubAdminPanel({
             </div>
           )}
 
-          {/* Tab 2: Sync & Circle Settings */}
-          {activeTab === "settings" && (
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="block text-neutral-400 mb-1">
-                  Circle ID (dari <code className="text-neutral-300">uma.moe/circles/[ID]</code>)
-                </label>
-                <input
-                  type="text"
-                  value={inputCircleId}
-                  onChange={(e) => setInputCircleId(e.target.value)}
-                  placeholder="Contoh: 12345 atau demo-club"
-                  className="w-full px-3 py-2 rounded-lg bg-[#0c0c0c] border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="block text-neutral-400 mb-1">Target Fans (Juta)</label>
-                  <input
-                    type="number"
-                    min={1}
-                    step="0.1"
-                    value={inputTarget}
-                    onChange={(e) => setInputTarget(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#0c0c0c] border border-neutral-800 text-white focus:outline-none focus:border-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-neutral-400 mb-1">uma.moe API Key (Opsional)</label>
-                  <input
-                    type="password"
-                    value={inputApiKey}
-                    onChange={(e) => setInputApiKey(e.target.value)}
-                    placeholder="Dari Account Settings"
-                    className="w-full px-3 py-2 rounded-lg bg-[#0c0c0c] border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-blue-500"
-                  />
-                </div>
-              </div>
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-[11px] text-neutral-500">
-                  Terakhir sync: {formattedSyncTime}
-                </span>
-                <button
-                  type="button"
-                  disabled={syncing}
-                  onClick={() =>
-                    onSync(
-                      inputCircleId.trim() || "demo-club",
-                      inputApiKey,
-                      Number(inputTarget) || 90
-                    )
-                  }
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold transition-colors cursor-pointer"
-                >
-                  <RefreshCw className={`w-3.5 h-3.5 ${syncing ? "animate-spin" : ""}`} />
-                  {syncing ? "Menyinkronkan..." : "Sync Data"}
-                </button>
-              </div>
-            </div>
+          {/* Tab 2: Review Last 3 Month */}
+          {activeTab === "review" && (
+            <div className="space-y-3">{reviewContent}</div>
           )}
 
           {/* Tab 3: Import Fallback */}
@@ -321,11 +277,11 @@ export default function ClubAdminPanel({
                 </span>
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex flex-wrap sm:flex-nowrap gap-2">
                 <select
                   value={importFormat}
                   onChange={(e) => setImportFormat(e.target.value as "csv" | "json")}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#0c0c0c] border border-neutral-800 text-white"
+                  className="px-2.5 py-1.5 rounded-lg bg-[#0c0c0c] border border-neutral-800 text-base sm:text-xs text-white"
                 >
                   <option value="csv">CSV</option>
                   <option value="json">JSON</option>
@@ -335,7 +291,7 @@ export default function ClubAdminPanel({
                   value={importCircleName}
                   onChange={(e) => setImportCircleName(e.target.value)}
                   placeholder="Nama Club (opsional)"
-                  className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#0c0c0c] border border-neutral-800 text-white placeholder-neutral-600"
+                  className="flex-1 min-w-[120px] px-2.5 py-1.5 rounded-lg bg-[#0c0c0c] border border-neutral-800 text-base sm:text-xs text-white placeholder-neutral-600"
                 />
                 <label className="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 cursor-pointer flex items-center gap-1.5 shrink-0">
                   <Upload className="w-3.5 h-3.5" />
@@ -358,7 +314,7 @@ export default function ClubAdminPanel({
                     ? "ign,month3,month2,month1\nKitasanBlack99,118.4,124.2,131.0\nGoldShipEnjoyer,68.4,61.0,58.2"
                     : '[{"ign":"KitasanBlack99","monthlyGains":[118.4,124.2,131.0]}]'
                 }
-                className="w-full p-2.5 rounded-lg bg-[#0c0c0c] border border-neutral-800 text-white font-mono text-[11px] placeholder-neutral-600 focus:outline-none focus:border-blue-500"
+                className="w-full p-2.5 rounded-lg bg-[#0c0c0c] border border-neutral-800 text-base sm:text-[11px] text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-blue-500"
               />
 
               <div className="flex justify-end">

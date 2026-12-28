@@ -1,4 +1,15 @@
-import { ClubMember, MemberSummary, MonthlyGains, StatusResult } from "@/types/club";
+import {
+  ClubMember,
+  MemberSummary,
+  MonthlyGains,
+  MonthlyStatuses,
+  MonthStatusFlag,
+  StatusResult,
+} from "@/types/club";
+
+export function normalizeSearchText(text: string): string {
+  return text.normalize("NFKC").trim().toLowerCase();
+}
 
 export function toNumberOrNull(value: unknown): number | null {
   if (value === null || value === undefined || value === "") return null;
@@ -20,11 +31,24 @@ export function normalizeFansToMillions(value: unknown): number | null {
   return Math.round(num * 10) / 10;
 }
 
-export function calculateAverageFans(gains: MonthlyGains): number {
-  const m3 = gains.month3 ?? 0;
-  const m2 = gains.month2 ?? 0;
-  const m1 = gains.month1 ?? 0;
-  return (m3 + m2 + m1) / 3;
+export function calculateAverageFans(
+  gains: MonthlyGains,
+  statuses?: MonthlyStatuses
+): number {
+  const entries: Array<{ val: number | null; status?: MonthStatusFlag }> = [
+    { val: gains.month3, status: statuses?.month3 },
+    { val: gains.month2, status: statuses?.month2 },
+    { val: gains.month1, status: statuses?.month1 },
+  ];
+
+  // Rata-rata gain/fans dari bulan aktif yang datanya tersedia
+  const activeValues = entries
+    .filter((e) => e.status !== "left" && e.val !== null && e.val > 0)
+    .map((e) => e.val as number);
+
+  if (activeValues.length === 0) return 0;
+  const sum = activeValues.reduce((acc, v) => acc + v, 0);
+  return sum / activeValues.length;
 }
 
 export function calculateTargetPercentage(avgFans: number, targetFans: number): number {
@@ -40,7 +64,14 @@ export function hasAnyMonthData(gains: MonthlyGains): boolean {
   );
 }
 
-export function getMonthStatus(gain: number | null, targetFans: number): StatusResult {
+export function getMonthStatus(
+  gain: number | null,
+  targetFans: number,
+  flag?: MonthStatusFlag
+): StatusResult {
+  if (flag === "left") {
+    return { label: "LEFT / N/A", tone: "neutral" };
+  }
   if (gain === null || gain <= 0) {
     return { label: "-", tone: "neutral" };
   }
@@ -63,11 +94,11 @@ export function getOverallStatus(
   if (pctTarget >= 80) {
     return { label: "WARNING", tone: "warning" };
   }
-  return { label: "KICK RISK", tone: "danger" };
+  return { label: "BELOW", tone: "below" };
 }
 
 export function summarizeMember(member: ClubMember, targetFans: number): MemberSummary {
-  const avgFans = calculateAverageFans(member.monthlyGains);
+  const avgFans = calculateAverageFans(member.monthlyGains, member.monthlyStatuses);
   const pctTarget = calculateTargetPercentage(avgFans, targetFans);
   const active = hasAnyMonthData(member.monthlyGains);
   const overallStatus = getOverallStatus(pctTarget, active);
@@ -86,6 +117,7 @@ export function getBottomAccounts(
   limit = 3
 ): MemberSummary[] {
   return members
+    .filter((m) => m.isActive !== false && hasAnyMonthData(m.monthlyGains))
     .map((m) => summarizeMember(m, targetFans))
     .sort((a, b) => a.avgFans - b.avgFans)
     .slice(0, limit);

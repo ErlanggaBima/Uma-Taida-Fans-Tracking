@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readClubCache, syncFromUmaMoe, writeClubCache } from "@/lib/club-store";
+import { getFreshClubData, syncLiveMonthFromApi } from "@/lib/parseClubData";
 
 export async function GET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET?.trim();
@@ -11,6 +12,11 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    const liveResult = await syncLiveMonthFromApi();
+    if (liveResult.ok) {
+      const data = await getFreshClubData("current");
+      return NextResponse.json({ ok: true, message: liveResult.message, data }, { status: 200 });
+    }
     const current = await readClubCache();
     const result = await syncFromUmaMoe(current.circleId);
     return NextResponse.json(result, { status: 200 });
@@ -55,6 +61,15 @@ export async function POST(request: NextRequest) {
 
     const current = await readClubCache();
     const circleId = body.circleId?.trim() || current.circleId;
+    const liveResult = await syncLiveMonthFromApi(circleId, body.apiKey);
+    if (liveResult.ok) {
+      const data = await getFreshClubData("current", body.targetFans);
+      return NextResponse.json({
+        ok: true,
+        message: liveResult.message,
+        data,
+      });
+    }
     const result = await syncFromUmaMoe(circleId, body.apiKey, body.targetFans);
 
     return NextResponse.json(result, { status: 200 });
